@@ -1270,7 +1270,7 @@ const PROTOCOL_H2 = "MASQUE_H2";
 /** MASQUE over HTTP/3 协议标签。 */
 const PROTOCOL_H3 = "MASQUE_H3";
 /** 协议固定顺序：决定节点块顺序与节点名顺序。 */
-const PROTOCOL_ORDER = [PROTOCOL_AWG, PROTOCOL_H2, PROTOCOL_H3];
+const PROTOCOL_ORDER = [PROTOCOL_AWG, PROTOCOL_H2, PROTOCOL_H3]; const PROTOCOL_LABEL_ZH = Object.freeze({ [PROTOCOL_AWG]: "幻影宽带", [PROTOCOL_H2]: "伪装宽带H2", [PROTOCOL_H3]: "伪装宽带H3" }); const VPNGATE_COUNTRY_NAME_ZH = Object.freeze({ JP: "日本", KR: "韩国", US: "美国", CN: "中国", TW: "台湾", HK: "香港", MO: "澳门", SG: "新加坡", AU: "澳大利亚", NZ: "新西兰", GB: "英国", DE: "德国", FR: "法国", NL: "荷兰", ES: "西班牙", IT: "意大利", CA: "加拿大", CH: "瑞士", SE: "瑞典", NO: "挪威", DK: "丹麦", FI: "芬兰", PL: "波兰", CZ: "捷克", AT: "奥地利", BE: "比利时", IE: "爱尔兰", PT: "葡萄牙", GR: "希腊", TR: "土耳其", RU: "俄罗斯", UA: "乌克兰", RO: "罗马尼亚", HU: "匈牙利", BG: "保加利亚", HR: "克罗地亚", RS: "塞尔维亚", SK: "斯洛伐克", SI: "斯洛文尼亚", LT: "立陶宛", LV: "拉脱维亚", EE: "爱沙尼亚", IS: "冰岛", LU: "卢森堡", MT: "马耳他", CY: "塞浦路斯", IL: "以色列", AE: "阿联酋", SA: "沙特阿拉伯", QA: "卡塔尔", KW: "科威特", IN: "印度", ID: "印度尼西亚", TH: "泰国", VN: "越南", MY: "马来西亚", PH: "菲律宾", PK: "巴基斯坦", BD: "孟加拉国", LK: "斯里兰卡", KH: "柬埔寨", MM: "缅甸", LA: "老挝", BR: "巴西", MX: "墨西哥", AR: "阿根廷", CL: "智利", CO: "哥伦比亚", PE: "秘鲁", VE: "委内瑞拉", EC: "厄瓜多尔", BO: "玻利维亚", PY: "巴拉圭", UY: "乌拉圭", ZA: "南非", NG: "尼日利亚", KE: "肯尼亚", EG: "埃及", MA: "摩洛哥", DZ: "阿尔及利亚", TN: "突尼斯", GH: "加纳", ET: "埃塞俄比亚", AZ: "阿塞拜疆", KZ: "哈萨克斯坦", UZ: "乌兹别克斯坦", GE: "格鲁吉亚", AM: "亚美尼亚", IQ: "伊拉克", IR: "伊朗", JO: "约旦", LB: "黎巴嫩", OM: "阿曼", BH: "巴林" }); const VPNGATE_COUNTRY_LONG_ZH = Object.freeze({ japan: "日本", korea: "韩国", "south korea": "韩国", "united states": "美国", "united states of america": "美国", china: "中国", taiwan: "台湾", "hong kong": "香港", macau: "澳门", singapore: "新加坡", australia: "澳大利亚", "new zealand": "新西兰", "united kingdom": "英国", england: "英国", germany: "德国", france: "法国", netherlands: "荷兰", spain: "西班牙", italy: "意大利", canada: "加拿大", switzerland: "瑞士", sweden: "瑞典", norway: "挪威", denmark: "丹麦", finland: "芬兰", poland: "波兰", "czech republic": "捷克", czechia: "捷克", austria: "奥地利", belgium: "比利时", ireland: "爱尔兰", portugal: "葡萄牙", greece: "希腊", turkey: "土耳其", turkiye: "土耳其", russia: "俄罗斯", "russian federation": "俄罗斯", ukraine: "乌克兰", romania: "罗马尼亚", hungary: "匈牙利", bulgaria: "保加利亚", croatia: "克罗地亚", serbia: "塞尔维亚", slovakia: "斯洛伐克", slovenia: "斯洛文尼亚", lithuania: "立陶宛", latvia: "拉脱维亚", estonia: "爱沙尼亚", iceland: "冰岛", luxembourg: "卢森堡", malta: "马耳他", cyprus: "塞浦路斯", israel: "以色列", "united arab emirates": "阿联酋", "saudi arabia": "沙特阿拉伯", qatar: "卡塔尔", india: "印度", indonesia: "印度尼西亚", thailand: "泰国", vietnam: "越南", malaysia: "马来西亚", philippines: "菲律宾", pakistan: "巴基斯坦", bangladesh: "孟加拉国", "sri lanka": "斯里兰卡", brazil: "巴西", mexico: "墨西哥", argentina: "阿根廷", chile: "智利", colombia: "哥伦比亚", peru: "秘鲁", "south africa": "南非", nigeria: "尼日利亚", kenya: "肯尼亚", egypt: "埃及", morocco: "摩洛哥" });
 /** 端口合法区间（含两端）。 */
 const PORT_MIN = 1;
 const PORT_MAX = 65535;
@@ -2487,7 +2487,7 @@ function 生成proxies(wg, masque, endpoints = CFG.endpoints, includeIpv6 = fals
     for (const protocol of PROTOCOL_ORDER) {
         // 每协议独立展开（序号各自从 1 起）；IPv6 来源时同协议 IPv4 在前、IPv6 补充节点在后，序号连续
         expandEndpoints(protocol, masque, endpoints, includeIpv6).forEach((endpoint, index) => {
-            const baseName = `${protocol}-${index + 1}`;
+            const baseName = `${PROTOCOL_LABEL_ZH[protocol] || protocol}-${index + 1}`;
             const name = uniqueNodeName(used, baseName);
             nodeNames.push(name);
             blocks.push(renderProxy(protocol, wg, masque, endpoint, name));
@@ -2865,7 +2865,7 @@ function 生成Shadowrocket链接(wg, masque, endpoints = CFG.endpoints, include
 
     for (const protocol of PROTOCOL_ORDER) {
         expandEndpoints(protocol, masque, endpoints, includeIpv6).forEach((endpoint, index) => {
-            const name = uniqueNodeName(used, `${protocol}-${index + 1}`);
+            const name = uniqueNodeName(used, `${PROTOCOL_LABEL_ZH[protocol] || protocol}-${index + 1}`);
             if (protocol === PROTOCOL_AWG) {
                 links.push(shadowrocketWgLink(wg, endpoint, name));
             } else {
@@ -3350,7 +3350,7 @@ function resolveVpnGateCountry(cc, countryLong) {
     const longName = String(countryLong === null || countryLong === undefined ? "" : countryLong)
         .replace(/[\r\n\u2028\u2029]+/g, " ")
         .trim();
-    if (/^[A-Z]{2}$/.test(cc)) {
+    if (VPNGATE_COUNTRY_NAME_ZH[cc]) return { cc, flag: vpnGateFlagEmoji(cc), name: VPNGATE_COUNTRY_NAME_ZH[cc] }; if (VPNGATE_COUNTRY_LONG_ZH[longName.toLowerCase()]) return { cc, flag: vpnGateFlagEmoji(cc), name: VPNGATE_COUNTRY_LONG_ZH[longName.toLowerCase()] }; if (/^[A-Z]{2}$/.test(cc)) {
         let localized = "";
         const display = vpnGateRegionNames();
         if (display) {
@@ -3360,11 +3360,11 @@ function resolveVpnGateCountry(cc, countryLong) {
                 localized = "";
             }
         }
-        if (localized && localized !== cc && localized !== "未知地区") {
+        if (localized && localized !== cc && localized !== "未知地区" && !/^[A-Za-z][A-Za-z .'-]*$/.test(localized)) {
             return { cc, flag: vpnGateFlagEmoji(cc), name: localized };
         }
     }
-    return { cc, flag: "🏳️", name: longName || cc };
+    return { cc, flag: "🏳️", name: VPNGATE_COUNTRY_LONG_ZH[longName.toLowerCase()] || cc };
 }
 
 /**
